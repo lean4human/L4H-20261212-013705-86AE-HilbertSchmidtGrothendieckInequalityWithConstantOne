@@ -24,6 +24,30 @@
           "value": "本题询问经典符号最大值能否以常数一控制加权外积之和的希尔伯特–施密特范数。若成立，即可得到克利福德实现及乘积输入上的约当估计，并推出克利福德实现上的双线性贝尔界。"
         }
       },
+      "review": {
+        "boundary_cases": "Both setting counts can equal four, and unequal setting counts are allowed. Dimension one, coincident unit vectors and the zero matrix are included. Proposition Two, part three, proves the excluded cases where either side has at most three settings.",
+        "correspondence": {
+          "conclusion": "The Hilbert–Schmidt norm of the weighted outer-product sum is at most the classical sign maximum, with coefficient one. The claim fixes the direction of the original universal inequality.",
+          "correspondence": "Finite types enumerate the setting and coordinate indices. The two unit constraints are coordinate sums of squares equal to one. Lean computes the outer product entrywise and takes the square root of the sum of entry squares. The real supremum of the nonempty finite score range is the classical maximum.",
+          "definitions": "Section Five, subsection A defines the classical maximum over independent sign assignments. Subsection B defines the Hilbert–Schmidt norm of the weighted outer-product sum, and Appendix D identifies the same matrix using the transposed first vector array, the coefficient matrix, and the second vector array.",
+          "hypotheses": "Both setting counts are at least four. The coefficient matrix is real and arbitrary. Every vector in each family is a Euclidean unit vector in the same arbitrary positive finite real dimension.",
+          "reviewer": "site-review-x9dO_GKXQIdhUjemVF4XB_pmsBrlfXynfTd2mWWRA3w",
+          "scope": "The target covers the open range of Equation Twenty, including its planar specialization. The general bilinear Bell bound is independently stated as Conjecture One, and the proved small-setting case and larger-factor bound in Proposition Two are prior results of Wu.",
+          "source_statement": "In the first version of Wu’s preprint, Section Five, subsection B, Proposition Two introduces Equation Twenty. The paragraph after the proposition explicitly leaves four or more settings on each side open, and Section Eight repeats that scope."
+        },
+        "dependencies": "The target uses Mathlib finite sums, real powers, square root and real supremum. The source correspondence uses the coordinate formula for the Euclidean norm and the fact that every nonempty finite set of real numbers has a maximum.",
+        "domains": "The two setting counts and the common vector dimension are natural numbers with positive lower bounds. Each matrix coefficient and each coordinate is real, and the two parties’ sign assignments are independent functions on their respective finite setting sets.",
+        "evidence": {
+          "audit_sha256": "b8ed26130038d113c359710682ee2bc736e7bc1cd3d62d40e8b6cdaef35fcc63",
+          "owner_pull_request": 1,
+          "proposal_sha256": "152101cb58b56da62d72860251bcfd0f4b4fbd889472b0f6e50d910632376663"
+        },
+        "nonvacuity": "Choose four settings for each party and dimension one. Taking every vector’s single coordinate to be one satisfies both unit hypotheses, and either the zero matrix or a matrix with a single nonzero entry belongs to the coefficient domain.",
+        "preparer": "site-publication-ef7fe9416538456e7fcdd187b2c764c064cc71e1",
+        "reviewer": "site-review-x9dO_GKXQIdhUjemVF4XB_pmsBrlfXynfTd2mWWRA3w",
+        "source_sha256": "2c460f5c3cf70d58d56d08296b4145847d4014cc8bdc1cbd11d13c5106eba054",
+        "target_digest": "676d22144d76a137c2477419dba1d965d4ee9d970dfe94cd055efd45ea2e7304"
+      },
       "source": {
         "authors": [
           "Shengjun Wu"
@@ -34,7 +58,7 @@
         "revision": "ef7fe9416538456e7fcdd187b2c764c064cc71e1",
         "sha256": "2c460f5c3cf70d58d56d08296b4145847d4014cc8bdc1cbd11d13c5106eba054"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "676d22144d76a137c2477419dba1d965d4ee9d970dfe94cd055efd45ea2e7304"
     }
   }
