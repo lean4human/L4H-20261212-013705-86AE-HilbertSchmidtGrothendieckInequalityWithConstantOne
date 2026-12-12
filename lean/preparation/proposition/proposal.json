@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "hold for every pair of integers $n,m\\ge 4$, every positive integer $r$, every real matrix $M\\in\\mathbb R^{n\\times m}$, and all choices of unit vectors $u_1,\\ldots,u_n,v_1,\\ldots,v_m\\in\\mathbb R^r$?",
+      "id": "domains-and-unit-vectors",
+      "lean_fragment": "  ∀ (n m r : ℕ), 4 ≤ n → 4 ≤ m → 1 ≤ r →\n    ∀ (M : Fin n → Fin m → ℝ) (u : Fin n → Fin r → ℝ) (v : Fin m → Fin r → ℝ),\n      (∀ x : Fin n, Finset.sum Finset.univ (fun i : Fin r => (u x i) ^ 2) = 1) →\n      (∀ y : Fin m, Finset.sum Finset.univ (fun i : Fin r => (v y i) ^ 2) = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The outer product $u_xv_y^{\\mathsf T}$ has entries $(u_x)_i(v_y)_j$.",
+      "id": "outer-product-coordinates",
+      "lean_fragment": "      let entry : Fin r → Fin r → ℝ := fun i j =>\n        Finset.sum Finset.univ (fun x : Fin n =>\n          Finset.sum Finset.univ (fun y : Fin m => M x y * u x i * v y j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a real $r\\times r$ matrix $A$, its Hilbert–Schmidt norm is $\\|A\\|_{\\mathrm F}=(\\sum_{i=1}^{r}\\sum_{j=1}^{r}A_{ij}^{2})^{1/2}$.",
+      "id": "hilbert-schmidt-norm",
+      "lean_fragment": "      Real.sqrt (Finset.sum Finset.univ (fun i : Fin r =>\n        Finset.sum Finset.univ (fun j : Fin r => (entry i j) ^ 2)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The classical bound is the maximum over all pairs of deterministic sign assignments.\n$$\n\\beta_{\\mathrm C}(M)=\n\\max_{\\substack{s\\in\\{-1,1\\}^{n}\\\\t\\in\\{-1,1\\}^{m}}}\n\\sum_{x=1}^{n}\\sum_{y=1}^{m} M_{xy}s_xt_y.\n$$",
+      "id": "deterministic-classical-maximum",
+      "lean_fragment": "      let sign : Bool → ℝ := fun b => if b = true then 1 else -1\n      let classicalBound : ℝ :=\n        sSup (Set.range (fun signs : (Fin n → Bool) × (Fin m → Bool) =>\n          Finset.sum Finset.univ (fun x : Fin n =>\n            Finset.sum Finset.univ (fun y : Fin m =>\n              M x y * sign (signs.1 x) * sign (signs.2 y)))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the inequality\n$$\n\\left\\|\\sum_{x=1}^{n}\\sum_{y=1}^{m}M_{xy}u_xv_y^{\\mathsf T}\\right\\|_{\\mathrm F}\n\\le \\beta_{\\mathrm C}(M)\n$$",
+      "id": "constant-one-inequality",
+      "lean_fragment": "      Real.sqrt (Finset.sum Finset.univ (fun i : Fin r =>\n        Finset.sum Finset.univ (fun j : Fin r => (entry i j) ^ 2))) ≤ classicalBound",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ef7fe9416538456e7fcdd187b2c764c064cc71e1",
+  "reading": {
+    "en": {
+      "contribution": "The formalization states the full remaining setting range using finite real coordinate arrays, explicit Euclidean unit constraints, the square root of the sum of squared outer-product entries, and the classical maximum over both parties’ sign choices. It fixes the positive universal inequality so that either a proof or a counterexample can settle it.",
+      "credit": "Shengjun Wu poses the open range in Proposition Two and Equation Twenty of the first version of his 2026 preprint. Wu proves the result when either party has at most three settings using the cut polytope theorem of Barahona and Mahjoub. He obtains a general bound with a larger factor using Nesterov’s theorem and gives the equivalent Gram matrix and locality formulations.",
+      "motivation": "The question asks whether the classical sign maximum bounds the Hilbert–Schmidt norm of the weighted sum of outer products with constant one. A positive answer would give the Jordan estimate on Clifford realizations and on product inputs, and imply Wu’s bilinear Bell bound on Clifford realizations.",
+      "statement": "Does the inequality\n$$\n\\left\\|\\sum_{x=1}^{n}\\sum_{y=1}^{m}M_{xy}u_xv_y^{\\mathsf T}\\right\\|_{\\mathrm F}\n\\le \\beta_{\\mathrm C}(M)\n$$\nhold for every pair of integers $n,m\\ge 4$, every positive integer $r$, every real matrix $M\\in\\mathbb R^{n\\times m}$, and all choices of unit vectors $u_1,\\ldots,u_n,v_1,\\ldots,v_m\\in\\mathbb R^r$?",
+      "title": "Does the Hilbert–Schmidt variant of Grothendieck’s inequality hold with constant one?"
+    },
+    "zh": {
+      "contribution": "形式化用有限实坐标数组表达全部未决设置数，逐向量约束欧几里得范数为一，以各外积和条目的平方和开平方表示范数，并遍历双方的符号赋值定义经典最大值。冻结命题是正向的全称不等式，可由完整证明或一个反例解决。",
+      "credit": "Shengjun Wu 在二〇二六年预印本第一版的命题二及式二十提出未决范围，并借助 Barahona 与 Mahjoub 的割多面体定理证明一方至多三个设置时的情形。Wu 还用 Nesterov 的定理给出较大常数的一般界，并建立格拉姆矩阵与局域性的等价表述。",
+      "motivation": "本题问经典符号最大值能否以常数一控制加权外积之和的希尔伯特–施密特范数。若成立，可得克利福德实现及乘积输入上的约当估计，并推出克利福德实现上的双线性贝尔界。",
+      "statement": "对任意整数 $n,m\\ge 4$、任意正整数 $r$、任意实矩阵 $M\\in\\mathbb R^{n\\times m}$，以及 $\\mathbb R^r$ 中任意选取的单位向量 $u_1,\\ldots,u_n,v_1,\\ldots,v_m$，下列不等式是否成立？\n$$\n\\left\\|\\sum_{x=1}^{n}\\sum_{y=1}^{m}M_{xy}u_xv_y^{\\mathsf T}\\right\\|_{\\mathrm F}\n\\le \\beta_{\\mathrm C}(M)\n$$",
+      "title": "希尔伯特–施密特型格罗滕迪克不等式能否取常数一？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-013705-86AE-HilbertSchmidtGrothendieckInequalityWithConstantOne",
+  "review_scope": {
+    "boundary_cases": "Both setting counts can equal four, and unequal setting counts are allowed. Dimension one, coincident unit vectors and the zero matrix are included. Proposition Two, part three, proves the excluded cases where either side has at most three settings.",
+    "correspondence": {
+      "conclusion": "The Hilbert–Schmidt norm of the weighted outer-product sum is at most the classical sign maximum, with coefficient one. The claim fixes the direction of the original universal inequality.",
+      "correspondence": "Finite types enumerate the setting and coordinate indices. The two unit constraints are coordinate sums of squares equal to one. Lean computes the outer product entrywise and takes the square root of the sum of entry squares. The real supremum of the nonempty finite score range is the classical maximum.",
+      "definitions": "Section Five, subsection A defines the classical maximum over independent sign assignments. Subsection B defines the Hilbert–Schmidt norm of the weighted outer-product sum, and Appendix D identifies the same matrix using the transposed first vector array, the coefficient matrix, and the second vector array.",
+      "hypotheses": "Both setting counts are at least four. The coefficient matrix is real and arbitrary. Every vector in each family is a Euclidean unit vector in the same arbitrary positive finite real dimension.",
+      "reviewer": "site-review-x9dO_GKXQIdhUjemVF4XB_pmsBrlfXynfTd2mWWRA3w",
+      "scope": "The target covers the open range of Equation Twenty, including its planar specialization. The general bilinear Bell bound is independently stated as Conjecture One, and the proved small-setting case and larger-factor bound in Proposition Two are prior results of Wu.",
+      "source_statement": "In the first version of Wu’s preprint, Section Five, subsection B, Proposition Two introduces Equation Twenty. The paragraph after the proposition explicitly leaves four or more settings on each side open, and Section Eight repeats that scope."
+    },
+    "dependencies": "The target uses Mathlib finite sums, real powers, square root and real supremum. The source correspondence uses the coordinate formula for the Euclidean norm and the fact that every nonempty finite set of real numbers has a maximum.",
+    "domains": "The two setting counts and the common vector dimension are natural numbers with positive lower bounds. Each matrix coefficient and each coordinate is real, and the two parties’ sign assignments are independent functions on their respective finite setting sets.",
+    "nonvacuity": "Choose four settings for each party and dimension one. Taking every vector’s single coordinate to be one satisfies both unit hypotheses, and either the zero matrix or a matrix with a single nonzero entry belongs to the coefficient domain.",
+    "preparer": "site-publication-ef7fe9416538456e7fcdd187b2c764c064cc71e1",
+    "reviewer": "site-review-x9dO_GKXQIdhUjemVF4XB_pmsBrlfXynfTd2mWWRA3w",
+    "source_sha256": "2c460f5c3cf70d58d56d08296b4145847d4014cc8bdc1cbd11d13c5106eba054",
+    "target_digest": "676d22144d76a137c2477419dba1d965d4ee9d970dfe94cd055efd45ea2e7304"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shengjun Wu"
+    ],
+    "locator": "Section Five, subsection B, Proposition Two and Equation Twenty, printed page eleven. Section Eight, printed page fifteen, explicitly records the open setting range. The classical bound is defined in Section Five, subsection A, printed page nine.",
+    "path": "README.md",
+    "prior_credit": "Shengjun Wu proves the bound when either party has at most three settings using the cut polytope theorem of Barahona and Mahjoub. Wu also proves a general bound with a larger constant using Nesterov’s theorem and establishes the Gram matrix and locality reformulations.",
+    "revision": "ef7fe9416538456e7fcdd187b2c764c064cc71e1",
+    "sha256": "2c460f5c3cf70d58d56d08296b4145847d4014cc8bdc1cbd11d13c5106eba054"
+  },
+  "source_digest": "2c460f5c3cf70d58d56d08296b4145847d4014cc8bdc1cbd11d13c5106eba054",
+  "sources": {
+    "README.md": {
+      "sha256": "2c460f5c3cf70d58d56d08296b4145847d4014cc8bdc1cbd11d13c5106eba054"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n m r : ℕ), 4 ≤ n → 4 ≤ m → 1 ≤ r →\n    ∀ (M : Fin n → Fin m → ℝ) (u : Fin n → Fin r → ℝ) (v : Fin m → Fin r → ℝ),\n      (∀ x : Fin n, Finset.sum Finset.univ (fun i : Fin r => (u x i) ^ 2) = 1) →\n      (∀ y : Fin m, Finset.sum Finset.univ (fun i : Fin r => (v y i) ^ 2) = 1) →\n      let sign : Bool → ℝ := fun b => if b = true then 1 else -1\n      let classicalBound : ℝ :=\n        sSup (Set.range (fun signs : (Fin n → Bool) × (Fin m → Bool) =>\n          Finset.sum Finset.univ (fun x : Fin n =>\n            Finset.sum Finset.univ (fun y : Fin m =>\n              M x y * sign (signs.1 x) * sign (signs.2 y)))))\n      let entry : Fin r → Fin r → ℝ := fun i j =>\n        Finset.sum Finset.univ (fun x : Fin n =>\n          Finset.sum Finset.univ (fun y : Fin m => M x y * u x i * v y j))\n      Real.sqrt (Finset.sum Finset.univ (fun i : Fin r =>\n        Finset.sum Finset.univ (fun j : Fin r => (entry i j) ^ 2))) ≤ classicalBound\n",
+    "state": "preparing",
+    "target_digest": "676d22144d76a137c2477419dba1d965d4ee9d970dfe94cd055efd45ea2e7304"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The counts may be equal or unequal and may equal four. The vector dimension can be one, and the families need no independence or distinctness.",
+      "clause": "domains-and-unit-vectors",
+      "conclusion": "Each choice satisfying both unit conditions must obey the same constant-one inequality for the resulting outer-product sum.",
+      "definitions": "Finite setting and coordinate types enumerate exactly the rows, columns and vector coordinates. The vectors are functions from the coordinate type into the reals.",
+      "dependencies": "The equivalence between the norm-one hypothesis and the sum of coordinate squares equal to one uses the Euclidean norm over real coordinates.",
+      "hypotheses": "The first two counts are at least four and the dimension is positive. The independent sum of squares equation for each member of each family imposes exactly the Euclidean unit vector condition.",
+      "nonvacuity": "At either boundary setting count, assigning every vector the first unit coordinate vector satisfies both hypotheses in every permitted dimension.",
+      "quantifiers": "The natural numbers for both setting counts and the dimension are universally quantified, followed by universal quantification over the coefficient matrix and both vector families.",
+      "scope_and_credit": "Wu’s paragraph after Proposition Two specifies the four-or-more range on both sides. The surrounding Clifford discussion takes real unit vectors in an arbitrary finite dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The entry formula works for rectangular coefficient matrices and still gives a square outer-product sum. In dimension one it consists of one scalar entry.",
+      "clause": "outer-product-coordinates",
+      "conclusion": "Lean’s entry function gives the entries of precisely the weighted outer-product matrix in Equation Twenty, with the first party indexing rows of each outer product.",
+      "definitions": "The entry in row i and column j of the transposed-vector outer product is the row i coordinate of the first vector times the column j coordinate of the second vector. The coefficient for each summand is the corresponding matrix entry.",
+      "dependencies": "This correspondence uses the coordinate rule for a real outer product and expansion of finite matrix multiplication into its two setting sums.",
+      "hypotheses": "The entry formula uses real matrix coefficients and real coordinates in both families. Unit length is required for the inequality, while the entry expression is defined for arbitrary arrays.",
+      "nonvacuity": "With all vectors equal to the first unit coordinate vector and one matrix coefficient equal to one as the only nonzero coefficient, the first diagonal entry equals one.",
+      "quantifiers": "The entry function is defined for every ordered pair of coordinate indices, and its nested sums range over every pair of settings.",
+      "scope_and_credit": "Equation Twenty uses Wu’s weighted outer-product matrix. Appendix D identifies it as the transposed first vector array multiplied by the coefficient matrix and the second vector array.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the norm is the absolute value of the sole entry. An all-zero outer-product sum gives norm zero.",
+      "clause": "hilbert-schmidt-norm",
+      "conclusion": "The expression using real square root is the unsquared Frobenius norm on the left side of Equation Twenty.",
+      "definitions": "For a real matrix, the Frobenius or Hilbert–Schmidt norm is the nonnegative square root of the sum of squares of all its entries.",
+      "dependencies": "The comparison uses finite sums of squares and the ordinary square root on nonnegative real numbers, as represented by the corresponding Mathlib definitions.",
+      "hypotheses": "Each coordinate is real, so the squares and the finite sum of squares are nonnegative. The norm expression requires no condition on the rank of the resulting matrix.",
+      "nonvacuity": "A single nonzero coefficient and first-coordinate unit vectors yield a nonzero norm, so the specification permits a positive left side.",
+      "quantifiers": "The two coordinate sums in the norm range independently over all rows and all columns of the square outer-product sum.",
+      "scope_and_credit": "Wu names the Hilbert–Schmidt and Frobenius norms together on printed page eleven. The squared trace formula is recorded separately as a reformulation in Proposition Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Constant sign assignments are included. The zero coefficient matrix produces the singleton score range containing zero, and flipping one whole assignment reverses the score.",
+      "clause": "deterministic-classical-maximum",
+      "conclusion": "The set of possible scores is nonempty and finite, so its real supremum equals the deterministic maximum in Wu’s definition.",
+      "definitions": "A Boolean choice maps true to positive one and false to negative one, giving exactly the sign vectors. Each score is the sum of matrix coefficients times the associated pair of signs.",
+      "dependencies": "Finite function spaces give the finite score range. A nonempty finite subset of the reals has a largest element, and its supremum is that element.",
+      "hypotheses": "Both setting sets are finite and the coefficients are real. The pair of sign assignments is freely chosen for all settings of each party.",
+      "nonvacuity": "Both Boolean functions may be chosen constantly true independently of the matrix, witnessing a member of the score range and hence a well-defined finite maximum.",
+      "quantifiers": "The classical bound ranges over the Cartesian product of all sign choices for the first party and all sign choices for the second party.",
+      "scope_and_credit": "Wu defines the classical bound in Section Five, subsection A on printed page nine as the maximum over deterministic local assignments for binary settings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is included by the non-strict inequality. For the zero matrix both sides are zero, and the open setting threshold begins with four settings for each party.",
+      "clause": "constant-one-inequality",
+      "conclusion": "The norm is at most the classical maximum itself, giving coefficient one and the same non-strict comparison as Equation Twenty.",
+      "definitions": "The square root on the left measures the Hilbert–Schmidt norm of the weighted matrix. The real bound on the right is the maximum score of the two parties’ deterministic sign choices.",
+      "dependencies": "The comparison is stated directly using the entry, norm and sign-score definitions in the target. The prior small-setting and larger-factor results are background for the open scope.",
+      "hypotheses": "All unit constraints and lower bounds stated in the question remain in force. The comparison places no further restriction on the matrix entries, vector families or common dimension.",
+      "nonvacuity": "For one nonzero coefficient equal to one and vectors chosen along the first unit coordinate, the norm and the classical maximum both equal one.",
+      "quantifiers": "The final comparison is required for every admissible triple of counts, every real coefficient matrix and every pair of Euclidean unit vector families.",
+      "scope_and_credit": "Wu explicitly poses this open range on printed page eleven and repeats it on page fifteen. The fixed Trureturing monotonicity result concerns another question from the same paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "152101cb58b56da62d72860251bcfd0f4b4fbd889472b0f6e50d910632376663",
+  "repository": "lean4human/L4H-20261212-013705-86AE-HilbertSchmidtGrothendieckInequalityWithConstantOne",
+  "reviewer_operation": "site-review-x9dO_GKXQIdhUjemVF4XB_pmsBrlfXynfTd2mWWRA3w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Wu’s Equation Twenty and the paragraph after Proposition Two specify the full open comparison. The five anchors cover the count and dimension domains, both unit vector families, every entry of the weighted outer-product matrix, its Hilbert–Schmidt norm, the deterministic sign maximum and the constant-one direction. Section Five, subsection A supplies the classical bound, and Section Eight confirms the open range. Proposition Two resolves all positive setting counts outside that range when either side has at most three settings.",
+  "source_digest": "2c460f5c3cf70d58d56d08296b4145847d4014cc8bdc1cbd11d13c5106eba054",
+  "target_id": "proposition"
+}
